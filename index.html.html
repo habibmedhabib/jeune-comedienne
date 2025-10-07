@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La jeune comédienne - Activités interactives</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+            font-size: 20px;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        h1 {
+            font-size: 32px;
+        }
+        h2 {
+            font-size: 28px;
+        }
+        h3 {
+            font-size: 24px;
+        }
+        .container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            background-color: #f8f9fa;
+        }
+        .answer {
+            margin: 10px 0;
+            padding: 8px;
+        }
+        .correct {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            transition: background-color 0.3s;
+            font-size: 18px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .reset-btn {
+            background-color: #e74c3c;
+        }
+        .reset-btn:hover {
+            background-color: #c0392b;
+        }
+        .check-btn {
+            background-color: #2ecc71;
+        }
+        .check-btn:hover {
+            background-color: #27ae60;
+        }
+        .answer-btn {
+            background-color: #f39c12;
+        }
+        .answer-btn:hover {
+            background-color: #e67e22;
+        }
+        .audio-btn {
+            background-color: #9b59b6;
+        }
+        .audio-btn:hover {
+            background-color: #8e44ad;
+        }
+        .audio-control-btn {
+            background-color: #34495e;
+            padding: 10px 15px;
+            font-size: 16px;
+        }
+        .audio-control-btn:hover {
+            background-color: #2c3e50;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 18px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .feedback {
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            display: none;
+            font-size: 18px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .text-content {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+            font-size: 20px;
+            line-height: 1.8;
+        }
+        .match-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .match-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .match-start {
+            width: 60%;
+            padding: 12px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            font-size: 18px;
+        }
+        .match-arrow {
+            font-size: 24px;
+            color: #3498db;
+        }
+        .match-end {
+            width: 35%;
+        }
+        select {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            width: 100%;
+            font-size: 18px;
+        }
+        input[type="text"], textarea {
+            font-size: 18px;
+            padding: 10px;
+        }
+        .text-highlight {
+            background-color: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        .audio-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            color: white;
+        }
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .audio-display {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 10px 0;
+        }
+        .progress-container {
+            flex-grow: 1;
+            background-color: rgba(255,255,255,0.3);
+            border-radius: 5px;
+            height: 10px;
+            position: relative;
+            cursor: pointer;
+        }
+        .progress-bar {
+            background-color: #2ecc71;
+            height: 100%;
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.1s;
+        }
+        .time-display {
+            font-size: 16px;
+            min-width: 100px;
+            text-align: center;
+        }
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .volume-slider {
+            width: 100px;
+        }
+        .audio-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 10px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        .section-title {
+            text-align: center;
+            color: white;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .correct-answer {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 4px solid #f39c12;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>La jeune comédienne - Activités interactives</h1>
+    
+    <div class="container">
+        <h2>Texte à étudier</h2>
+        
+        <div class="audio-controls">
+            <div class="audio-section">
+                <div class="section-title">Lecture principale</div>
+                <div class="controls">
+                    <button class="audio-btn" onclick="readAloud()">▶️ Lecture</button>
+                    <button class="audio-control-btn" onclick="pauseReading()">⏸️ Pause</button>
+                    <button class="audio-control-btn" onclick="stopReading()">⏹️ Stop</button>
+                    <button class="audio-control-btn" onclick="skipBackward()">⏪ -10s</button>
+                    <button class="audio-control-btn" onclick="skipForward()">⏩ +10s</button>
+                </div>
+            </div>
+            
+            <div class="audio-section">
+                <div class="section-title">Contrôle du volume</div>
+                <div class="volume-control">
+                    <button class="audio-control-btn" onclick="decreaseVolume()">🔉 -</button>
+                    <input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.1" value="0.8" onchange="changeVolume(this.value)">
+                    <button class="audio-control-btn" onclick="increaseVolume()">🔊 +</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="audio-display">
+            <div class="progress-container" onclick="seekAudio(event)">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="time-display" id="timeDisplay">0:00 / 0:00</div>
+        </div>
+        
+        <div class="text-content" id="text-content">
+            <h3>Apprentie comédienne</h3>
+            <p>Diplômée de l'école des arts dramatiques, Joséphine apprend le métier de comédienne.</p>
+            
+            <h4>Texte n°1</h4>
+            <p>Joséphine vient de lancer la dernière réplique : <span class="text-highlight">« Elle est morte. Adieu ! »</span>. Il y a un long silence dans le théâtre. La jeune fille reste immobile, toute droite, comme une statue, sur le devant de la scène. Dans sa gorge vibrent encore les mots qu'elle vient de prononcer.</p>
+            
+            <p>Tout à coup, l'apprentie comédienne entend un bruit étrange, comme le bruissement de la mer sur les rochers. Cela enfle et monte vers elle. Brusquement, elle comprend : dans la salle, les gens applaudissent.</p>
+            
+            <p>Au même moment, la lumière revient dans le public. Joséphine voit à présent tous ces visages joyeux tendus vers elle. Quelques instants après, le rideau tombe et se relève à plusieurs reprises. Joséphine sent ses yeux s'embuer. Elle salue le public dix fois, cent fois. Les applaudissements enveloppent la future actrice comme un grand manteau chaud...</p>
+            
+            <p><em>D'après Anne MIRMAN « Marinier cherche marinière »</em></p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <h2>Compréhension du texte</h2>
+        
+        <div class="question">
+            <h3>1) Quels sont les détails qui montrent que Joséphine est émue ?</h3>
+            <div class="answer">
+                <input type="checkbox" id="q1a1">
+                <label for="q1a1">Elle reste immobile, toute droite, comme une statue</label>
+            </div>
+            <div class="answer">
+                <input type="checkbox" id="q1a2">
+                <label for="q1a2">Elle sent ses yeux s'embuer</label>
+            </div>
+            <div class="answer">
+                <input type="checkbox" id="q1a3">
+                <label for="q1a3">Elle salue le public dix fois, cent fois</label>
+            </div>
+            <div class="answer">
+                <input type="checkbox" id="q1a4">
+                <label for="q1a4">Dans sa gorge vibrent encore les mots qu'elle vient de prononcer</label>
+            </div>
+            <div class="controls">
+                <button class="check-btn" onclick="checkQuestion1()">Vérifier</button>
+                <button class="answer-btn" onclick="showCorrectAnswer1()">Bonne réponse</button>
+                <button class="reset-btn" onclick="resetQuestion1()">Réinitialiser</button>
+            </div>
+            <div id="feedback1" class="feedback"></div>
+            <div id="correctAnswer1" class="correct-answer">
+                <strong>Bonne réponse :</strong> Les détails qui montrent que Joséphine est émue sont : "Elle sent ses yeux s'embuer" et "Elle salue le public dix fois, cent fois". Ces deux éléments montrent son émotion profonde face aux applaudissements du public.
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <h2>Analyse du texte</h2>
+        
+        <div class="question">
+            <h3>1. Ecris les mots utilisés par l'auteur pour ne pas répéter le prénom de Joséphine.</h3>
+            <table>
+                <tr>
+                    <th>N°</th>
+                    <th>Terme utilisé</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Joséphine</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td><input type="text" id="ex1a2"></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td><input type="text" id="ex1a3"></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td><input type="text" id="ex1a4"></td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td><input type="text" id="ex1a5"></td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td><input type="text" id="ex1a6"></td>
+                </tr>
+            </table>
+            <div class="controls">
+                <button class="check-btn" onclick="checkExercise1()">Vérifier</button>
+                <button class="answer-btn" onclick="showCorrectAnswerEx1()">Bonne réponse</button>
+                <button class="reset-btn" onclick="resetExercise1()">Réinitialiser</button>
+            </div>
+            <div id="feedbackEx1" class="feedback"></div>
+            <div id="correctAnswerEx1" class="correct-answer">
+                <strong>Bonne réponse :</strong><br>
+                2. la jeune fille<br>
+                3. l'apprentie comédienne<br>
+                4. la future actrice<br>
+                5. elle<br>
+                6. (selon le texte) - d'autres pronoms ou descriptions
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>2. Relie par une flèche.</h3>
+            <div class="match-container">
+                <div class="match-row">
+                    <div class="match-start">L'apprentie comédienne reste immobile, toute droite</div>
+                    <div class="match-arrow">→</div>
+                    <div class="match-end">
+                        <select id="match1">
+                            <option value="">Choisis la fin</option>
+                            <option value="end1">comme un grand manteau chaud.</option>
+                            <option value="end2">comme une statue.</option>
+                            <option value="end3">comme le bruissement de la mer.</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="match-row">
+                    <div class="match-start">Les applaudissements résonnent dans le théâtre</div>
+                    <div class="match-arrow">→</div>
+                    <div class="match-end">
+                        <select id="match2">
+                            <option value="">Choisis la fin</option>
+                            <option value="end1">comme un grand manteau chaud.</option>
+                            <option value="end2">comme une statue.</option>
+                            <option value="end3">comme le bruissement de la mer.</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="match-row">
+                    <div class="match-start">Les applaudissements enveloppent Joséphine</div>
+                    <div class="match-arrow">→</div>
+                    <div class="match-end">
+                        <select id="match3">
+                            <option value="">Choisis la fin</option>
+                            <option value="end1">comme un grand manteau chaud.</option>
+                            <option value="end2">comme une statue.</option>
+                            <option value="end3">comme le bruissement de la mer.</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="controls">
+                <button class="check-btn" onclick="checkExercise2()">Vérifier</button>
+                <button class="answer-btn" onclick="showCorrectAnswerEx2()">Bonne réponse</button>
+                <button class="reset-btn" onclick="resetExercise2()">Réinitialiser</button>
+            </div>
+            <div id="feedbackEx2" class="feedback"></div>
+            <div id="correctAnswerEx2" class="correct-answer">
+                <strong>Bonne réponse :</strong><br>
+                • L'apprentie comédienne reste immobile, toute droite → comme une statue.<br>
+                • Les applaudissements résonnent dans le théâtre → comme le bruissement de la mer.<br>
+                • Les applaudissements enveloppent Joséphine → comme un grand manteau chaud.
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>3. Barre ce qui est faux.</h3>
+            <p>La future actrice salue le public :</p>
+            <div class="answer">
+                <input type="checkbox" id="ex3a1">
+                <label for="ex3a1">lorsqu'elle comprend que les gens applaudissent.</label>
+            </div>
+            <div class="answer">
+                <input type="checkbox" id="ex3a2">
+                <label for="ex3a2">lorsqu'elle entend un bruit étrange.</label>
+            </div>
+            <div class="answer">
+                <input type="checkbox" id="ex3a3">
+                <label for="ex3a3">lorsqu'elle finit de jouer son rôle.</label>
+            </div>
+            <div class="answer">
+                <input type="checkbox" id="ex3a4">
+                <label for="ex3a4">lorsque le rideau se relève.</label>
+            </div>
+            <div class="controls">
+                <button class="check-btn" onclick="checkExercise3()">Vérifier</button>
+                <button class="answer-btn" onclick="showCorrectAnswerEx3()">Bonne réponse</button>
+                <button class="reset-btn" onclick="resetExercise3()">Réinitialiser</button>
+            </div>
+            <div id="feedbackEx3" class="feedback"></div>
+            <div id="correctAnswerEx3" class="correct-answer">
+                <strong>Bonne réponse :</strong><br>
+                Il faut barrer (cocher) :<br>
+                • lorsqu'elle entend un bruit étrange.<br>
+                • lorsqu'elle finit de jouer son rôle.<br><br>
+                Joséphine salue le public seulement lorsqu'elle comprend que les gens applaudissent et lorsque le rideau se relève.
+            </div>
+        </div>
+        
+        <div class="question">
+            <h3>4. Mets une croix dans la case qui correspond à chaque phrase.</h3>
+            <table>
+                <tr>
+                    <th>Les choses importantes qui ont eu lieu</th>
+                    <th>préambule</th>
+                    <th>début du récit</th>
+                    <th>suite des événements</th>
+                    <th>fin du récit</th>
+                </tr>
+                <tr>
+                    <td>Joséphine salue les spectateurs.</td>
+                    <td><input type="checkbox" id="ex4a1"></td>
+                    <td><input type="checkbox" id="ex4a2"></td>
+                    <td><input type="checkbox" id="ex4a3"></td>
+                    <td><input type="checkbox" id="ex4a4"></td>
+                </tr>
+                <tr>
+                    <td>Joséphine sent qu'elle va pleurer.</td>
+                    <td><input type="checkbox" id="ex4b1"></td>
+                    <td><input type="checkbox" id="ex4b2"></td>
+                    <td><input type="checkbox" id="ex4b3"></td>
+                    <td><input type="checkbox" id="ex4b4"></td>
+                </tr>
+                <tr>
+                    <td>Joséphine dit la dernière réplique du dialogue.</td>
+                    <td><input type="checkbox" id="ex4c1"></td>
+                    <td><input type="checkbox" id="ex4c2"></td>
+                    <td><input type="checkbox" id="ex4c3"></td>
+                    <td><input type="checkbox" id="ex4c4"></td>
+                </tr>
+                <tr>
+                    <td>Joséphine apprend le métier de comédienne.</td>
+                    <td><input type="checkbox" id="ex4d1"></td>
+                    <td><input type="checkbox" id="ex4d2"></td>
+                    <td><input type="checkbox" id="ex4d3"></td>
+                    <td><input type="checkbox" id="ex4d4"></td>
+                </tr>
+            </table>
+            <div class="controls">
+                <button class="check-btn" onclick="checkExercise4()">Vérifier</button>
+                <button class="answer-btn" onclick="showCorrectAnswerEx4()">Bonne réponse</button>
+                <button class="reset-btn" onclick="resetExercise4()">Réinitialiser</button>
+            </div>
+            <div id="feedbackEx4" class="feedback"></div>
+            <div id="correctAnswerEx4" class="correct-answer">
+                <strong>Bonne réponse :</strong><br>
+                • Joséphine salue les spectateurs → fin du récit<br>
+                • Joséphine sent qu'elle va pleurer → fin du récit<br>
+                • Joséphine dit la dernière réplique du dialogue → début du récit<br>
+                • Joséphine apprend le métier de comédienne → préambule
+            </div>
+        </div>
+    </div>
+    
+    <div class="container" style="text-align: center;">
+        <button class="reset-btn" onclick="resetAll()">Tout réinitialiser</button>
+    </div>
+
+    <script>
+        // Variables globales pour le contrôle audio
+        let speech = null;
+        let isPaused = false;
+        let currentText = "";
+        let startTime = 0;
+        let progressInterval = null;
+        let estimatedDuration = 0;
+
+        // Réponses correctes
+        const correctAnswers = {
+            q1: ['q1a2', 'q1a3'], // Joséphine est émue
+            ex1: ["la jeune fille", "l'apprentie comédienne", "la future actrice", "elle"],
+            ex2: {
+                match1: "end2", // comme une statue
+                match2: "end3", // comme le bruissement de la mer
+                match3: "end1"  // comme un grand manteau chaud
+            },
+            ex3: ['ex3a2', 'ex3a3'], // Ce qui est faux
+            ex4: {
+                "Joséphine salue les spectateurs.": [false, false, false, true],
+                "Joséphine sent qu'elle va pleurer.": [false, false, false, true],
+                "Joséphine dit la dernière réplique du dialogue.": [false, true, false, false],
+                "Joséphine apprend le métier de comédienne.": [true, false, false, false]
+            }
+        };
+
+        // Fonctions de contrôle audio
+        function readAloud() {
+            const text = document.getElementById('text-content').innerText;
+            currentText = text;
+            
+            // Arrêter toute lecture en cours
+            if (speech) {
+                window.speechSynthesis.cancel();
+            }
+            
+            speech = new SpeechSynthesisUtterance();
+            speech.text = text;
+            speech.lang = 'fr-FR';
+            speech.rate = 0.9;
+            speech.pitch = 1;
+            speech.volume = document.getElementById('volumeSlider').value;
+            
+            // Estimation de la durée (environ 150 mots par minute)
+            const wordCount = text.split(' ').length;
+            estimatedDuration = (wordCount / 150) * 60 * 1000; // en millisecondes
+            
+            startTime = Date.now();
+            isPaused = false;
+            
+            // Mettre à jour la barre de progression
+            clearInterval(progressInterval);
+            progressInterval = setInterval(updateProgress, 100);
+            
+            speech.onend = function() {
+                clearInterval(progressInterval);
+                document.getElementById('progressBar').style.width = '100%';
+                updateTimeDisplay(estimatedDuration, estimatedDuration);
+            };
+            
+            window.speechSynthesis.speak(speech);
+        }
+        
+        function pauseReading() {
+            if (window.speechSynthesis.speaking && !isPaused) {
+                window.speechSynthesis.pause();
+                isPaused = true;
+                clearInterval(progressInterval);
+            } else if (isPaused) {
+                window.speechSynthesis.resume();
+                isPaused = false;
+                progressInterval = setInterval(updateProgress, 100);
+            }
+        }
+        
+        function stopReading() {
+            if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+                isPaused = false;
+                clearInterval(progressInterval);
+                document.getElementById('progressBar').style.width = '0%';
+                document.getElementById('timeDisplay').textContent = '0:00 / 0:00';
+            }
+        }
+        
+        function skipBackward() {
+            if (speech && window.speechSynthesis.speaking) {
+                stopReading();
+                readAloud();
+            }
+        }
+        
+        function skipForward() {
+            if (speech && window.speechSynthesis.speaking) {
+                stopReading();
+                readAloud();
+            }
+        }
+        
+        function increaseVolume() {
+            const slider = document.getElementById('volumeSlider');
+            let volume = parseFloat(slider.value);
+            volume = Math.min(1, volume + 0.1);
+            slider.value = volume;
+            changeVolume(volume);
+        }
+        
+        function decreaseVolume() {
+            const slider = document.getElementById('volumeSlider');
+            let volume = parseFloat(slider.value);
+            volume = Math.max(0, volume - 0.1);
+            slider.value = volume;
+            changeVolume(volume);
+        }
+        
+        function changeVolume(value) {
+            if (speech) {
+                speech.volume = parseFloat(value);
+            }
+        }
+        
+        function updateProgress() {
+            if (speech && window.speechSynthesis.speaking && !isPaused) {
+                const currentTime = Date.now() - startTime;
+                const progress = (currentTime / estimatedDuration) * 100;
+                document.getElementById('progressBar').style.width = Math.min(100, progress) + '%';
+                updateTimeDisplay(currentTime, estimatedDuration);
+            }
+        }
+        
+        function updateTimeDisplay(current, total) {
+            const formatTime = (ms) => {
+                const seconds = Math.floor(ms / 1000);
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            };
+            
+            document.getElementById('timeDisplay').textContent = 
+                `${formatTime(current)} / ${formatTime(total)}`;
+        }
+        
+        function seekAudio(event) {
+            if (speech && estimatedDuration > 0) {
+                const progressContainer = document.querySelector('.progress-container');
+                const rect = progressContainer.getBoundingClientRect();
+                const clickX = event.clientX - rect.left;
+                const percentage = clickX / rect.width;
+                const seekTime = estimatedDuration * percentage;
+                
+                startTime = Date.now() - seekTime;
+                stopReading();
+                readAloud();
+            }
+        }
+
+        // Fonctions pour afficher les bonnes réponses
+        function showCorrectAnswer1() {
+            document.getElementById('correctAnswer1').style.display = 'block';
+        }
+
+        function showCorrectAnswerEx1() {
+            document.getElementById('correctAnswerEx1').style.display = 'block';
+        }
+
+        function showCorrectAnswerEx2() {
+            document.getElementById('correctAnswerEx2').style.display = 'block';
+        }
+
+        function showCorrectAnswerEx3() {
+            document.getElementById('correctAnswerEx3').style.display = 'block';
+        }
+
+        function showCorrectAnswerEx4() {
+            document.getElementById('correctAnswerEx4').style.display = 'block';
+        }
+
+        // Fonctions de vérification des exercices
+        function checkQuestion1() {
+            const answers = ['q1a1', 'q1a2', 'q1a3', 'q1a4'];
+            const correct = correctAnswers.q1;
+            let allCorrect = true;
+            
+            answers.forEach(id => {
+                const element = document.getElementById(id);
+                if (correct.includes(id)) {
+                    if (!element.checked) allCorrect = false;
+                } else {
+                    if (element.checked) allCorrect = false;
+                }
+            });
+            
+            const feedback = document.getElementById('feedback1');
+            feedback.textContent = allCorrect 
+                ? "Correct ! Les détails qui montrent que Joséphine est émue sont : elle sent ses yeux s'embuer et elle salue le public dix fois, cent fois." 
+                : "Ce n'est pas tout à fait correct. Réessaie en te concentrant sur les détails qui montrent directement son émotion.";
+            feedback.className = allCorrect ? "feedback success" : "feedback error";
+            feedback.style.display = "block";
+        }
+
+        function resetQuestion1() {
+            document.querySelectorAll('#q1a1, #q1a2, #q1a3, #q1a4').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            document.getElementById('feedback1').style.display = 'none';
+            document.getElementById('correctAnswer1').style.display = 'none';
+        }
+
+        function checkExercise1() {
+            const answers = [
+                document.getElementById('ex1a2').value.toLowerCase().trim(),
+                document.getElementById('ex1a3').value.toLowerCase().trim(),
+                document.getElementById('ex1a4').value.toLowerCase().trim(),
+                document.getElementById('ex1a5').value.toLowerCase().trim(),
+                document.getElementById('ex1a6').value.toLowerCase().trim()
+            ];
+            
+            let correctCount = 0;
+            correctAnswers.ex1.forEach((correct, index) => {
+                if (answers[index].includes(correct)) {
+                    correctCount++;
+                }
+            });
+            
+            const feedback = document.getElementById('feedbackEx1');
+            if (correctCount >= 3) {
+                feedback.textContent = `Bien ! Tu as trouvé ${correctCount} réponse(s) correcte(s) sur 5.`;
+                feedback.className = "feedback success";
+            } else {
+                feedback.textContent = `Tu as trouvé ${correctCount} réponse(s) correcte(s) sur 5. Cherche dans le texte les différentes façons dont l'auteur désigne Joséphine sans utiliser son prénom.`;
+                feedback.className = "feedback error";
+            }
+            feedback.style.display = "block";
+        }
+
+        function resetExercise1() {
+            document.querySelectorAll('#ex1a2, #ex1a3, #ex1a4, #ex1a5, #ex1a6').forEach(input => {
+                input.value = '';
+            });
+            document.getElementById('feedbackEx1').style.display = 'none';
+            document.getElementById('correctAnswerEx1').style.display = 'none';
+        }
+
+        function checkExercise2() {
+            const match1 = document.getElementById('match1').value;
+            const match2 = document.getElementById('match2').value;
+            const match3 = document.getElementById('match3').value;
+            
+            const correct1 = match1 === correctAnswers.ex2.match1;
+            const correct2 = match2 === correctAnswers.ex2.match2;
+            const correct3 = match3 === correctAnswers.ex2.match3;
+            
+            const allCorrect = correct1 && correct2 && correct3;
+            
+            const feedback = document.getElementById('feedbackEx2');
+            if (allCorrect) {
+                feedback.textContent = "Excellent ! Tu as parfaitement relié toutes les comparaisons.";
+                feedback.className = "feedback success";
+            } else {
+                let incorrectCount = 0;
+                if (!correct1) incorrectCount++;
+                if (!correct2) incorrectCount++;
+                if (!correct3) incorrectCount++;
+                
+                feedback.textContent = `Tu as ${3 - incorrectCount} bonne(s) association(s) sur 3.`;
+                feedback.className = "feedback error";
+            }
+            feedback.style.display = "block";
+        }
+
+        function resetExercise2() {
+            document.querySelectorAll('#match1, #match2, #match3').forEach(select => {
+                select.selectedIndex = 0;
+            });
+            document.getElementById('feedbackEx2').style.display = 'none';
+            document.getElementById('correctAnswerEx2').style.display = 'none';
+        }
+
+        function checkExercise3() {
+            const answers = ['ex3a1', 'ex3a2', 'ex3a3', 'ex3a4'];
+            const correct = correctAnswers.ex3;
+            let allCorrect = true;
+            
+            answers.forEach(id => {
+                const element = document.getElementById(id);
+                if (correct.includes(id)) {
+                    if (!element.checked) allCorrect = false;
+                } else {
+                    if (element.checked) allCorrect = false;
+                }
+            });
+            
+            const feedback = document.getElementById('feedbackEx3');
+            feedback.textContent = allCorrect 
+                ? "Parfait ! Tu as correctement barré ce qui est faux." 
+                : "Ce n'est pas tout à fait correct. Relis le passage où Joséphine commence à saluer le public.";
+            feedback.className = allCorrect ? "feedback success" : "feedback error";
+            feedback.style.display = "block";
+        }
+
+        function resetExercise3() {
+            document.querySelectorAll('#ex3a1, #ex3a2, #ex3a3, #ex3a4').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            document.getElementById('feedbackEx3').style.display = 'none';
+            document.getElementById('correctAnswerEx3').style.display = 'none';
+        }
+
+        function checkExercise4() {
+            const events = [
+                ["Joséphine salue les spectateurs.", ['ex4a1', 'ex4a2', 'ex4a3', 'ex4a4']],
+                ["Joséphine sent qu'elle va pleurer.", ['ex4b1', 'ex4b2', 'ex4b3', 'ex4b4']],
+                ["Joséphine dit la dernière réplique du dialogue.", ['ex4c1', 'ex4c2', 'ex4c3', 'ex4c4']],
+                ["Joséphine apprend le métier de comédienne.", ['ex4d1', 'ex4d2', 'ex4d3', 'ex4d4']]
+            ];
+            
+            let correctCount = 0;
+            
+            events.forEach(([event, checkboxes]) => {
+                const correctPosition = correctAnswers.ex4[event];
+                let eventCorrect = true;
+                
+                checkboxes.forEach((checkboxId, index) => {
+                    const isChecked = document.getElementById(checkboxId).checked;
+                    if (isChecked !== correctPosition[index]) {
+                        eventCorrect = false;
+                    }
+                });
+                
+                if (eventCorrect) correctCount++;
+            });
+            
+            const feedback = document.getElementById('feedbackEx4');
+            if (correctCount === 4) {
+                feedback.textContent = "Excellent ! Tu as parfaitement identifié la structure du récit.";
+                feedback.className = "feedback success";
+            } else {
+                feedback.textContent = `Tu as correctement placé ${correctCount} événement(s) sur 4.`;
+                feedback.className = "feedback error";
+            }
+            feedback.style.display = "block";
+        }
+
+        function resetExercise4() {
+            document.querySelectorAll('#ex4a1, #ex4a2, #ex4a3, #ex4a4, #ex4b1, #ex4b2, #ex4b3, #ex4b4, #ex4c1, #ex4c2, #ex4c3, #ex4c4, #ex4d1, #ex4d2, #ex4d3, #ex4d4').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            document.getElementById('feedbackEx4').style.display = 'none';
+            document.getElementById('correctAnswerEx4').style.display = 'none';
+        }
+
+        // Fonction de réinitialisation globale
+        function resetAll() {
+            // Réinitialiser toutes les réponses
+            document.querySelectorAll('input[type="text"], textarea').forEach(element => {
+                element.value = '';
+            });
+            
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            document.querySelectorAll('select').forEach(select => {
+                select.selectedIndex = 0;
+            });
+            
+            // Cacher tous les feedbacks et bonnes réponses
+            document.querySelectorAll('.feedback, .correct-answer').forEach(element => {
+                element.style.display = 'none';
+            });
+            
+            // Arrêter la lecture vocale
+            stopReading();
+            
+            alert("Toutes les réponses ont été réinitialisées !");
+        }
+    </script>
+</body>
+</html>
